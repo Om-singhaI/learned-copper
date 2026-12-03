@@ -6,18 +6,32 @@ the DSN carries no planes and unrouted.kicad_pcb has no zones. Freerouting there
 connection as tracks, including the nets the human covered with a pour, and the zone refill before the
 design rule check changes nothing on the routed boards. Keep that in mind when reading the human columns.
 
-Freerouting runs headless under a wall clock cap that kills Java on expiry. The -mp pass limit is passed
-through but Freerouting 2.1.0 does not apply it with the GUI off: its stop pass number is fixed at 999 and
-only the GUI windows copy max_passes into it (checked in the jar's bytecode), so a board that stays
-incomplete runs 999 passes. fr_passes_run records what actually ran. Freerouting also seeds its random
-generators from the clock, so two runs of one board differ; --repeats runs each board several times, every
-attempt is kept, and the summary reports attempt 1 (single shot) beside the best attempt (PCBWorld used
-best of five).
+Freerouting runs headless under a time cap that kills Java on expiry. The cap and every duration in the
+result files use the monotonic clock, which stops while the machine sleeps. The first full run (5 November
+2026) still measured durations with time.time, the laptop slept during it, and seven attempts read longer
+than the 600 second cap without being killed, so the runtime totals and maxima of that run are not usable.
+The -mp pass limit is passed through but Freerouting 2.1.0 does not apply it with the GUI off: its stop pass
+number is fixed at 999 and only the GUI windows copy max_passes into it (checked in the jar's bytecode), so
+a board that stays incomplete runs until pass 999 or the time cap, whichever comes first (in the full run
+51 of 357 attempts ran past 20 passes and 23 reached 999). fr_passes_run records what actually ran.
+Freerouting also builds its random generators without a seed, so two runs of one board differ; --repeats
+runs each board several times, every attempt is kept, and the summary reports attempt 1 (single shot) beside
+the best attempt (PCBWorld reports its clean pass at five attempts).
 
 Each session file is imported into the mirror's unrouted.kicad_pcb with scripts/kicad_dsn.py (one KiCad
 Python subprocess with a timeout). scripts/metrics.py then scores every routed attempt and the human
 raw.kicad_pcb the same way: zone refill, KiCad 10 design rule check with all severities, copper rule
-whitelist from scripts/drc_batch.py.
+whitelist from scripts/drc_batch.py. One difference remains: a routed attempt has been through the pcbnew
+load and save of the import, the human board is checked as the old file it is. KiCad calls the outline of
+a few old files malformed and accepts the saved copy, and two human boards fail the clean pass on that
+alone, so the summary has a human clean pass of 36 of 119 where scripts/freerouting_report.py, which checks
+the human boards after the same load and save, counts 38. The clean pass here counts every copper violation
+on the board. Many
+test boards carry such violations before any track exists (footprint pads against the default edge
+clearance and annular width rules), so no router can pass them; scripts/freerouting_report.py separates the
+violations that involve a track or a via from the ones the unrouted board already has. The session file is
+what gets scored, and it does not always match the report Freerouting prints when it stops (39 of the 349
+scored attempts of the full run), so fr_incomplete and the KiCad unconnected count can disagree.
 
     .venv/bin/python scripts/freerouting_batch.py --clean-only --limit 10 --repeats 3   # pilot
     .venv/bin/python scripts/freerouting_batch.py --repeats 3                           # all 119 test boards
@@ -147,7 +161,9 @@ def jar_build_date():
 
 
 def parse_freerouting_log(text):
-    """Version, passes run, and the incomplete and clearance counts from the JSON block Freerouting prints last."""
+    """Version, passes run, and the incomplete and clearance counts from the JSON block Freerouting prints when
+    it stops. Error output can follow the block in the captured log (it did on 33 scored attempts of the full
+    run, which left their counts empty), so the block is decoded from its start and the rest is ignored."""
     info = {"fr_version": "", "fr_passes_run": 0, "fr_incomplete": "", "fr_clearance": ""}
     m = re.search(r"Freerouting v([\w.\-]+)", text)
     if m:
@@ -156,20 +172,21 @@ def parse_freerouting_log(text):
     i = text.rfind("\n{\n")
     if i >= 0:
         try:
-            d = json.loads(text[i + 1:])
+            d = json.JSONDecoder().raw_decode(text[i + 1:])[0]
             info["fr_incomplete"] = d.get("connections", {}).get("incomplete_count", "")
             info["fr_clearance"] = d.get("clearance_violations", {}).get("total_count", "")
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, AttributeError):
             pass
     return info
 
 
 def run_freerouting(dsn, ses, log_path, passes, timeout):
-    """Known headless invocation. subprocess.run kills Java when the timeout expires."""
+    """Known headless invocation. subprocess.run kills Java when the timeout expires. The timeout runs on the
+    monotonic clock, so the runtime is measured on the same clock and never includes time asleep."""
     if ses.exists():
         ses.unlink()
     cmd = [JAVA, "-Xmx2g", "-jar", str(JAR), "-de", str(dsn), "-do", str(ses), "-mp", str(passes), "--gui.enabled=false"]
-    t = time.time()
+    t = time.monotonic()
     timed_out, rc, text = False, "", ""
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, cwd=OUT_DIR)
@@ -179,7 +196,7 @@ def run_freerouting(dsn, ses, log_path, passes, timeout):
         text = ((e.stdout or b"").decode("utf-8", "replace") if isinstance(e.stdout, bytes) else (e.stdout or ""))
         text += ((e.stderr or b"").decode("utf-8", "replace") if isinstance(e.stderr, bytes) else (e.stderr or ""))
         text += f"\n[killed after {timeout} s]\n"
-    runtime = round(time.time() - t, 1)
+    runtime = round(time.monotonic() - t, 1)
     log_path.write_text("$ " + " ".join(cmd) + "\n" + text)
     r = {"fr_rc": rc, "fr_runtime_s": runtime, "fr_timed_out": timed_out,
          "fr_ses_written": ses.exists() and ses.stat().st_size > 0}
@@ -213,18 +230,18 @@ def run_attempt(b, k, passes, timeout, import_timeout=300):
     if row["fr_ses_written"]:
         if routed.exists():
             routed.unlink()
-        t = time.time()
+        t = time.monotonic()
         rc, out = kicad_dsn.run_with_timeout(["import", str(unrouted), str(ses), str(routed)], timeout=import_timeout)
-        row["import_seconds"] = round(time.time() - t, 1)
+        row["import_seconds"] = round(time.monotonic() - t, 1)
         (OUT_DIR / f"{tag}.import.log").write_text(out)
         row["import_ok"] = rc == 0 and routed.exists()
         if not row["import_ok"]:
             errors.append("session import failed" + (" (timeout)" if rc == 124 else f" (rc {rc})"))
 
     if row["import_ok"]:
-        t = time.time()
+        t = time.monotonic()
         m = board_metrics(routed, DRC_DIR, board_id=bid)
-        row["metrics_seconds"] = round(time.time() - t, 1)
+        row["metrics_seconds"] = round(time.monotonic() - t, 1)
         for c in METRIC_COLS:
             row[c] = m[c]
         if m["complete"] != "":
@@ -241,12 +258,12 @@ def human_metrics(b):
     out = {c: "" for c in HUMAN_COLS}
     if not raw.exists():
         return out, 0.0, "missing raw.kicad_pcb"
-    t = time.time()
+    t = time.monotonic()
     h = board_metrics(raw, DRC_DIR, board_id=b["board_id"])
     for c in METRIC_COLS:
         out["human_" + c] = h[c]
     out["human_copper_zones"] = h["copper_zones"]
-    return out, round(time.time() - t, 1), ("human metrics: " + h["error"]) if h["error"] else ""
+    return out, round(time.monotonic() - t, 1), ("human metrics: " + h["error"]) if h["error"] else ""
 
 
 def best_key(a):
@@ -361,12 +378,12 @@ def build_summary(rows, attempts, boards, mirror=None):
             "passes_flag": "-mp passed on the command line but not applied by Freerouting 2.1.0 with the GUI off: its "
                            f"stop pass number is fixed at {FR_INTERNAL_PASS_CAP} and only the GUI windows copy "
                            "max_passes into it, so routing ends when every connection is routed, after "
-                           f"{FR_INTERNAL_PASS_CAP} passes, or at the wall clock cap",
+                           f"{FR_INTERNAL_PASS_CAP} passes, or at the time cap",
             "passes_limit_requested": sorted({a["fr_passes_limit"] for a in att if a["fr_passes_limit"] != ""}),
             "timeout_s": sorted({a["fr_timeout_s"] for a in att if a["fr_timeout_s"] != ""}),
             "repeats": "every board is routed --repeats times; attempt_1 is the single shot result, best_attempt takes "
                        "per board the attempt with the fewest unconnected, then fewest copper violations, then shortest "
-                       "length (PCBWorld reported best of five), every_attempt counts boards where all attempts pass",
+                       "length (PCBWorld reports its clean pass at five attempts), every_attempt counts boards where all attempts pass",
             "random_seed": "none available: Freerouting 2.1.0 constructs java.util.Random without a seed in "
                            "BatchAutorouter and MazeSearchAlgo, so attempts differ run to run",
             "kicad_version": kicad, "drc": "kicad-cli pcb drc --refill-zones --severity-all --units mm",
@@ -439,6 +456,7 @@ def compare_mirror(rows, boards):
                   "fully_routed_zero_clearance": sum(1 for bid in routed if runs[bid]["clearance"] == 0),
                   "state_counts": dict(sorted(collections.Counter(m["state"] for m in runs.values()).items())),
                   "seconds_total": round(sum(secs), 1), "seconds_max": round(max(secs), 1) if secs else None,
+                  # named during the pilot; it counts every board in the results file, all 119 after the full run
                   "pilot_rows_incomplete": sum(1 for bid in rows if bid in runs and runs[bid]["unrouted"] not in (0, None))}
     fields = ["board_id", "ours_attempts", "ours_fr_incomplete_r1", "ours_fr_clearance_r1", "ours_unconnected_kicad_r1",
               "ours_copper_kicad_r1", "ours_best_unconnected", "ours_complete_attempts", "ours_runtime_s_r1"]
@@ -474,14 +492,14 @@ def compare_mirror(rows, boards):
         print(f"  {v:10} fully routed {a['fully_routed']}/{a['boards']} (clean set {a['fully_routed_clean_set']}, "
               f"zero clearance too {a['fully_routed_zero_clearance']}), states {a['state_counts']}, "
               f"total {a['seconds_total']} s, max {a['seconds_max']} s")
-    print(f"wrote {COMPARE_CSV}")
+    print(f"wrote {COMPARE_CSV.relative_to(ROOT)}")
     return agg
 
 
 def write_summary(rows, attempts, boards, mirror=None):
     summary = build_summary(rows, attempts, boards, mirror)
     SUMMARY_JSON.parent.mkdir(parents=True, exist_ok=True)
-    SUMMARY_JSON.write_text(json.dumps(summary, indent=1))
+    SUMMARY_JSON.write_text(json.dumps(summary, indent=1) + "\n")
     return summary
 
 
@@ -504,7 +522,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="first N boards of the selection by sorted id")
     ap.add_argument("--clean-only", action="store_true", help="only boards whose human reference is tier clean")
     ap.add_argument("--passes", type=int, default=20, help="Freerouting -mp value (recorded; not applied by 2.1.0 headless)")
-    ap.add_argument("--timeout", type=int, default=600, help="wall clock seconds per attempt before Java is killed")
+    ap.add_argument("--timeout", type=int, default=600, help="seconds per attempt on the monotonic clock before Java is killed")
     ap.add_argument("--repeats", type=int, default=1, help="attempts per board; existing attempts are kept and topped up")
     ap.add_argument("--force", action="store_true", help="discard existing attempts of the selected boards and rerun")
     ap.add_argument("--summary-only", action="store_true")
@@ -543,7 +561,7 @@ def main():
           f"({n_att} attempts); repeats {a.repeats}, -mp {a.passes}, timeout {a.timeout} s", flush=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     DRC_DIR.mkdir(parents=True, exist_ok=True)
-    t0 = time.time()
+    t0 = time.monotonic()
     try:
         for i, (b, ks) in enumerate(todo, 1):
             bid = b["board_id"]
@@ -556,7 +574,7 @@ def main():
                 save_csv(ATTEMPTS_CSV, attempts, ATTEMPT_FIELDS)
                 print(f"  {i}/{len(todo)} {bid[:36]:36} r{k} fr {r['fr_runtime_s']}s rc {r['fr_rc']} passes {r['fr_passes_run']} "
                       f"inc {r['fr_incomplete']} | import {r['import_ok']} | unc {r['unconnected']} cu {r['copper_violations']} "
-                      f"len {r['track_length_mm']} vias {r['vias']} | {time.time() - t0:.0f}s"
+                      f"len {r['track_length_mm']} vias {r['vias']} | {time.monotonic() - t0:.0f}s"
                       + (f" | {r['error']}" if r["error"] else ""), flush=True)
             old = rows.get(bid)
             if old and not a.force and all(old[c] != "" for c in HUMAN_COLS):
@@ -578,7 +596,8 @@ def main():
     print_table({b["board_id"]: rows[b["board_id"]] for b in selection if b["board_id"] in rows})
     print()
     print_rates(summary)
-    print(f"total {time.time() - t0:.0f}s, rows in {RESULTS_CSV}: {len(rows)}, attempts in {ATTEMPTS_CSV}: {len(attempts)}")
+    print(f"total {time.monotonic() - t0:.0f}s, rows in {RESULTS_CSV.relative_to(ROOT)}: {len(rows)}, "
+          f"attempts in {ATTEMPTS_CSV.relative_to(ROOT)}: {len(attempts)}")
 
 
 if __name__ == "__main__":

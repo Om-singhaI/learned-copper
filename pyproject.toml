@@ -18,6 +18,7 @@ dependencies = [
     "huggingface_hub",
     "kiutils",
     "scikit-learn",
+    "scipy",
     "lightgbm",
     "torch",
     "matplotlib",
@@ -29,6 +30,9 @@ dev = ["pytest", "ruff"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100

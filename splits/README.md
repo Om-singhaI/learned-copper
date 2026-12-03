@@ -1,6 +1,6 @@
 # Frozen splits
 
-Never train on anything listed here. Regenerate with `.venv/bin/python scripts/freeze_test_split.py` after `data/mirror/freerouting` is cloned (see docs/data-plan.md).
+Never train on anything listed here. Regenerate with `.venv/bin/python scripts/freeze_test_split.py` after `data/mirror/freerouting` is cloned (see docs/sprint-1.md).
 
 ## test_d3.json
 
@@ -17,3 +17,7 @@ Structural counts for all 1,157 mirror boards as loaded by KiCad 10 (`scripts/in
 ## mirror_drc_refill.csv and mirror_pool.json
 
 `scripts/drc_batch.py --refill` runs KiCad 10's design rule check on every mirror board with copper zones refilled first (stale fills in old files otherwise produce thousands of false clearance errors). `scripts/filter_boards.py` turns that summary plus the inventory into mirror_pool.json: every board with a tier (clean, flagged, rejected), its rejection reasons, source repository, license, and whether it is held out because it is a test board or shares a repository with one. Training uses clean and flagged boards with held_out false.
+
+## raster_manifest.json
+
+The 645 two layer boards of tier clean or flagged that `scripts/rasterize.py` turned into samples at 256 px, each with its source repository, tier, held out and test set flags, number of samples and cell size in mm. The 477 boards with held_out false are the training and validation pool. The other 168 are never trained on.

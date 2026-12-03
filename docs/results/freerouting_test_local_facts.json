@@ -1,0 +1,39 @@
+{
+ "dsn_clearance_rule_types": {
+  "default": 119,
+  "smd_smd": 119
+ },
+ "unrouted_board_files": {
+  "format_versions": {
+   "2016": 1,
+   "2017": 94,
+   "3": 3,
+   "4": 21
+  },
+  "files_with_an_edge_clearance_setting": 0,
+  "files_with_an_annular_width_setting": 0,
+  "files_with_a_project_file": 0
+ },
+ "unrouted_violation_constraints": {
+  "copper_edge_clearance: board setup constraints edge clearance 0.5000 mm": {
+   "violations": 151,
+   "boards": 32
+  },
+  "annular_width: board setup constraints min annular width 0.1000 mm": {
+   "violations": 58,
+   "boards": 13
+  },
+  "drill_out_of_range: board setup constraints min hole 0.5080 mm": {
+   "violations": 2,
+   "boards": 1
+  }
+ },
+ "unrouted_min_hole_settings": {
+  "breakout-boards_usb-5v-3v3": {
+   "min_hole_named_by_kicad_mm": [
+    0.508
+   ],
+   "via_min_drill_in_the_board_file_mm": 0.508
+  }
+ }
+}

@@ -16,7 +16,7 @@ if v=$("$KICAD_PY" -c 'import pcbnew,sys;print(pcbnew.GetBuildVersion(), "python
 if "$KICAD_PY" -c 'import wx' 2>/dev/null; then ok "wx available in bundled python (needed for DSN export)"; else bad "wx missing in bundled python"; fi
 
 echo "Java and Freerouting"
-if v=$("$JAVA21" -version 2>&1 | head -1); then ok "$v"; else bad "java not found at $JAVA21"; fi
+if v=$("$JAVA21" -version 2>&1); then ok "$(printf '%s\n' "$v" | head -1)"; else bad "java not found at $JAVA21"; fi
 if [ -f "$FREEROUTING_JAR" ]; then ok "freerouting jar at $FREEROUTING_JAR ($(du -h "$FREEROUTING_JAR" | cut -f1))"; else bad "freerouting jar missing at $FREEROUTING_JAR (download from github.com/freerouting/freerouting/releases)"; fi
 
 echo "Python environment"

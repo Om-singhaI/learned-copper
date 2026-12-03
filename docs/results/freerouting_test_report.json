@@ -1,0 +1,4846 @@
+{
+ "protocol": {
+  "freerouting_version": [
+   "2.1.0"
+  ],
+  "jar_build_date": "2025-04-12",
+  "attempts_per_board": 3,
+  "timeout_s": [
+   600
+  ],
+  "kicad_version": "10.0.4",
+  "drc": "kicad-cli pcb drc --refill-zones --severity-all --units mm",
+  "problem": "mirror unrouted.dsn: the human board with every track, via and copper zone removed (the zones themselves, not only their fills; no planes in the DSN, no zones in unrouted.kicad_pcb); the session is imported into that unrouted.kicad_pcb",
+  "random_seed": "none available: Freerouting 2.1.0 constructs java.util.Random without a seed in BatchAutorouter and MazeSearchAlgo, so attempts differ run to run",
+  "passes_flag": "-mp passed on the command line but not applied by Freerouting 2.1.0 with the GUI off: its stop pass number is fixed at 999 and only the GUI windows copy max_passes into it, so routing ends when every connection is routed, after 999 passes, or at the time cap",
+  "copper_types": [
+   "annular_width",
+   "clearance",
+   "connection_width",
+   "copper_edge_clearance",
+   "copper_sliver",
+   "drill_out_of_range",
+   "hole_clearance",
+   "hole_near_hole",
+   "holes_co_located",
+   "invalid_outline",
+   "isolated_copper",
+   "items_not_allowed",
+   "microvia_drill_out_of_range",
+   "padstack",
+   "padstack_invalid",
+   "shorting_items",
+   "starved_thermal",
+   "track_dangling",
+   "track_width",
+   "tracks_crossing",
+   "via_dangling",
+   "via_diameter",
+   "zones_intersect"
+  ],
+  "definitions": {
+   "complete": "zero unconnected items after zone refill",
+   "clean_pass": "complete and zero error severity violations of a type in copper_types",
+   "routed violation": "an error severity copper violation where at least one item description starts with 'Track ' or 'Via '",
+   "first item rule": "for annular_width and drill_out_of_range only the first item decides",
+   "zone violation": "not routed, at least one item description starts with 'Zone ' or 'Rule Area '",
+   "other violation": "neither of the two; present before routing",
+   "routing_clean_pass": "complete and zero routed violations",
+   "routing_or_zone_clean_pass": "complete and zero routed or zone violations (human boards only, the routed attempts have no zones)",
+   "no_edge": "the same count without the copper_edge_clearance type",
+   "passable board": "the unrouted board, after the load and save of the session import, has zero error severity copper violations (as_old_file: the same on the plain file)",
+   "human_reference": "the human raw.kicad_pcb after the same load and save as the attempts",
+   "human_reference_as_old_file": "the human raw.kicad_pcb as the batch checked it, without the load and save; this is the row the batch summary holds",
+   "clean set": "test boards of tier clean in scripts/filter_boards.py: the human board is fully connected after zone refill, has tracks and a valid outline, and has no shorts, crossing tracks or clearance errors, so its human rows are selected by the filter",
+   "best_of_three": "at least one of the three attempts passes under the same definition",
+   "every_attempt": "all three attempts pass; an attempt with no session file fails"
+  }
+ },
+ "sets": {
+  "clean": {
+   "overall": {
+    "boards": 97,
+    "passable_boards": 62,
+    "passable_boards_no_edge": 86,
+    "passable_boards_as_old_file": 62,
+    "unrouted_boards_checked": 97,
+    "on_all_boards": {
+     "boards": 97,
+     "attempt_1": {
+      "complete": {
+       "boards": 84,
+       "rate": 0.866
+      },
+      "clean_pass": {
+       "boards": 45,
+       "rate": 0.4639
+      },
+      "clean_pass_no_edge": {
+       "boards": 70,
+       "rate": 0.7216
+      },
+      "routing_clean_pass": {
+       "boards": 68,
+       "rate": 0.701
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 80,
+       "rate": 0.8247
+      }
+     },
+     "best_of_three": {
+      "complete": {
+       "boards": 89,
+       "rate": 0.9175
+      },
+      "clean_pass": {
+       "boards": 50,
+       "rate": 0.5155
+      },
+      "clean_pass_no_edge": {
+       "boards": 75,
+       "rate": 0.7732
+      },
+      "routing_clean_pass": {
+       "boards": 73,
+       "rate": 0.7526
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 85,
+       "rate": 0.8763
+      }
+     },
+     "every_attempt": {
+      "complete": {
+       "boards": 77,
+       "rate": 0.7938
+      },
+      "clean_pass": {
+       "boards": 35,
+       "rate": 0.3608
+      },
+      "clean_pass_no_edge": {
+       "boards": 64,
+       "rate": 0.6598
+      },
+      "routing_clean_pass": {
+       "boards": 56,
+       "rate": 0.5773
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 74,
+       "rate": 0.7629
+      }
+     },
+     "human_reference": {
+      "complete": {
+       "boards": 97,
+       "rate": 1.0
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.3711
+      },
+      "clean_pass_no_edge": {
+       "boards": 67,
+       "rate": 0.6907
+      },
+      "routing_clean_pass": {
+       "boards": 69,
+       "rate": 0.7113
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 96,
+       "rate": 0.9897
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 54,
+       "rate": 0.5567
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 76,
+       "rate": 0.7835
+      }
+     },
+     "human_reference_as_old_file": {
+      "complete": {
+       "boards": 97,
+       "rate": 1.0
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.3711
+      },
+      "clean_pass_no_edge": {
+       "boards": 67,
+       "rate": 0.6907
+      },
+      "routing_clean_pass": {
+       "boards": 69,
+       "rate": 0.7113
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 96,
+       "rate": 0.9897
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 54,
+       "rate": 0.5567
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 76,
+       "rate": 0.7835
+      }
+     }
+    },
+    "on_passable_boards": {
+     "boards": 62,
+     "attempt_1": {
+      "complete": {
+       "boards": 56,
+       "rate": 0.9032
+      },
+      "clean_pass": {
+       "boards": 45,
+       "rate": 0.7258
+      },
+      "clean_pass_no_edge": {
+       "boards": 53,
+       "rate": 0.8548
+      },
+      "routing_clean_pass": {
+       "boards": 45,
+       "rate": 0.7258
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 53,
+       "rate": 0.8548
+      }
+     },
+     "best_of_three": {
+      "complete": {
+       "boards": 60,
+       "rate": 0.9677
+      },
+      "clean_pass": {
+       "boards": 50,
+       "rate": 0.8065
+      },
+      "clean_pass_no_edge": {
+       "boards": 57,
+       "rate": 0.9194
+      },
+      "routing_clean_pass": {
+       "boards": 50,
+       "rate": 0.8065
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 57,
+       "rate": 0.9194
+      }
+     },
+     "every_attempt": {
+      "complete": {
+       "boards": 50,
+       "rate": 0.8065
+      },
+      "clean_pass": {
+       "boards": 35,
+       "rate": 0.5645
+      },
+      "clean_pass_no_edge": {
+       "boards": 48,
+       "rate": 0.7742
+      },
+      "routing_clean_pass": {
+       "boards": 35,
+       "rate": 0.5645
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 48,
+       "rate": 0.7742
+      }
+     },
+     "human_reference": {
+      "complete": {
+       "boards": 62,
+       "rate": 1.0
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.5806
+      },
+      "clean_pass_no_edge": {
+       "boards": 47,
+       "rate": 0.7581
+      },
+      "routing_clean_pass": {
+       "boards": 47,
+       "rate": 0.7581
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 61,
+       "rate": 0.9839
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 36,
+       "rate": 0.5806
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 47,
+       "rate": 0.7581
+      }
+     },
+     "human_reference_as_old_file": {
+      "complete": {
+       "boards": 62,
+       "rate": 1.0
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.5806
+      },
+      "clean_pass_no_edge": {
+       "boards": 47,
+       "rate": 0.7581
+      },
+      "routing_clean_pass": {
+       "boards": 47,
+       "rate": 0.7581
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 61,
+       "rate": 0.9839
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 36,
+       "rate": 0.5806
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 47,
+       "rate": 0.7581
+      }
+     }
+    },
+    "on_passable_boards_no_edge": {
+     "boards": 86,
+     "attempt_1": {
+      "complete": {
+       "boards": 74,
+       "rate": 0.8605
+      },
+      "clean_pass": {
+       "boards": 45,
+       "rate": 0.5233
+      },
+      "clean_pass_no_edge": {
+       "boards": 70,
+       "rate": 0.814
+      },
+      "routing_clean_pass": {
+       "boards": 58,
+       "rate": 0.6744
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 70,
+       "rate": 0.814
+      }
+     },
+     "best_of_three": {
+      "complete": {
+       "boards": 79,
+       "rate": 0.9186
+      },
+      "clean_pass": {
+       "boards": 50,
+       "rate": 0.5814
+      },
+      "clean_pass_no_edge": {
+       "boards": 75,
+       "rate": 0.8721
+      },
+      "routing_clean_pass": {
+       "boards": 63,
+       "rate": 0.7326
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 75,
+       "rate": 0.8721
+      }
+     },
+     "every_attempt": {
+      "complete": {
+       "boards": 67,
+       "rate": 0.7791
+      },
+      "clean_pass": {
+       "boards": 35,
+       "rate": 0.407
+      },
+      "clean_pass_no_edge": {
+       "boards": 64,
+       "rate": 0.7442
+      },
+      "routing_clean_pass": {
+       "boards": 46,
+       "rate": 0.5349
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 64,
+       "rate": 0.7442
+      }
+     },
+     "human_reference": {
+      "complete": {
+       "boards": 86,
+       "rate": 1.0
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.4186
+      },
+      "clean_pass_no_edge": {
+       "boards": 67,
+       "rate": 0.7791
+      },
+      "routing_clean_pass": {
+       "boards": 60,
+       "rate": 0.6977
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 85,
+       "rate": 0.9884
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 46,
+       "rate": 0.5349
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 67,
+       "rate": 0.7791
+      }
+     },
+     "human_reference_as_old_file": {
+      "complete": {
+       "boards": 86,
+       "rate": 1.0
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.4186
+      },
+      "clean_pass_no_edge": {
+       "boards": 67,
+       "rate": 0.7791
+      },
+      "routing_clean_pass": {
+       "boards": 60,
+       "rate": 0.6977
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 85,
+       "rate": 0.9884
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 46,
+       "rate": 0.5349
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 67,
+       "rate": 0.7791
+      }
+     }
+    },
+    "on_passable_boards_as_old_file": {
+     "boards": 62,
+     "attempt_1": {
+      "complete": {
+       "boards": 56,
+       "rate": 0.9032
+      },
+      "clean_pass": {
+       "boards": 45,
+       "rate": 0.7258
+      },
+      "clean_pass_no_edge": {
+       "boards": 53,
+       "rate": 0.8548
+      },
+      "routing_clean_pass": {
+       "boards": 45,
+       "rate": 0.7258
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 53,
+       "rate": 0.8548
+      }
+     },
+     "best_of_three": {
+      "complete": {
+       "boards": 60,
+       "rate": 0.9677
+      },
+      "clean_pass": {
+       "boards": 50,
+       "rate": 0.8065
+      },
+      "clean_pass_no_edge": {
+       "boards": 57,
+       "rate": 0.9194
+      },
+      "routing_clean_pass": {
+       "boards": 50,
+       "rate": 0.8065
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 57,
+       "rate": 0.9194
+      }
+     },
+     "every_attempt": {
+      "complete": {
+       "boards": 50,
+       "rate": 0.8065
+      },
+      "clean_pass": {
+       "boards": 35,
+       "rate": 0.5645
+      },
+      "clean_pass_no_edge": {
+       "boards": 48,
+       "rate": 0.7742
+      },
+      "routing_clean_pass": {
+       "boards": 35,
+       "rate": 0.5645
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 48,
+       "rate": 0.7742
+      }
+     },
+     "human_reference": {
+      "complete": {
+       "boards": 62,
+       "rate": 1.0
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.5806
+      },
+      "clean_pass_no_edge": {
+       "boards": 47,
+       "rate": 0.7581
+      },
+      "routing_clean_pass": {
+       "boards": 47,
+       "rate": 0.7581
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 61,
+       "rate": 0.9839
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 36,
+       "rate": 0.5806
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 47,
+       "rate": 0.7581
+      }
+     },
+     "human_reference_as_old_file": {
+      "complete": {
+       "boards": 62,
+       "rate": 1.0
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.5806
+      },
+      "clean_pass_no_edge": {
+       "boards": 47,
+       "rate": 0.7581
+      },
+      "routing_clean_pass": {
+       "boards": 47,
+       "rate": 0.7581
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 61,
+       "rate": 0.9839
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 36,
+       "rate": 0.5806
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 47,
+       "rate": 0.7581
+      }
+     }
+    }
+   },
+   "by_pcbworld_tier": {
+    "easy": {
+     "boards": 85,
+     "passable_boards": 54,
+     "passable_boards_no_edge": 77,
+     "passable_boards_as_old_file": 54,
+     "unrouted_boards_checked": 85,
+     "on_all_boards": {
+      "boards": 85,
+      "attempt_1": {
+       "complete": {
+        "boards": 75,
+        "rate": 0.8824
+       },
+       "clean_pass": {
+        "boards": 41,
+        "rate": 0.4824
+       },
+       "clean_pass_no_edge": {
+        "boards": 65,
+        "rate": 0.7647
+       },
+       "routing_clean_pass": {
+        "boards": 61,
+        "rate": 0.7176
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 72,
+        "rate": 0.8471
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 78,
+        "rate": 0.9176
+       },
+       "clean_pass": {
+        "boards": 45,
+        "rate": 0.5294
+       },
+       "clean_pass_no_edge": {
+        "boards": 69,
+        "rate": 0.8118
+       },
+       "routing_clean_pass": {
+        "boards": 65,
+        "rate": 0.7647
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 76,
+        "rate": 0.8941
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 72,
+        "rate": 0.8471
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.3882
+       },
+       "clean_pass_no_edge": {
+        "boards": 62,
+        "rate": 0.7294
+       },
+       "routing_clean_pass": {
+        "boards": 51,
+        "rate": 0.6
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 69,
+        "rate": 0.8118
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 85,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.3882
+       },
+       "clean_pass_no_edge": {
+        "boards": 62,
+        "rate": 0.7294
+       },
+       "routing_clean_pass": {
+        "boards": 62,
+        "rate": 0.7294
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 84,
+        "rate": 0.9882
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 50,
+        "rate": 0.5882
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 69,
+        "rate": 0.8118
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 85,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.3882
+       },
+       "clean_pass_no_edge": {
+        "boards": 62,
+        "rate": 0.7294
+       },
+       "routing_clean_pass": {
+        "boards": 62,
+        "rate": 0.7294
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 84,
+        "rate": 0.9882
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 50,
+        "rate": 0.5882
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 69,
+        "rate": 0.8118
+       }
+      }
+     },
+     "on_passable_boards": {
+      "boards": 54,
+      "attempt_1": {
+       "complete": {
+        "boards": 50,
+        "rate": 0.9259
+       },
+       "clean_pass": {
+        "boards": 41,
+        "rate": 0.7593
+       },
+       "clean_pass_no_edge": {
+        "boards": 48,
+        "rate": 0.8889
+       },
+       "routing_clean_pass": {
+        "boards": 41,
+        "rate": 0.7593
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 48,
+        "rate": 0.8889
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 52,
+        "rate": 0.963
+       },
+       "clean_pass": {
+        "boards": 45,
+        "rate": 0.8333
+       },
+       "clean_pass_no_edge": {
+        "boards": 51,
+        "rate": 0.9444
+       },
+       "routing_clean_pass": {
+        "boards": 45,
+        "rate": 0.8333
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 51,
+        "rate": 0.9444
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 48,
+        "rate": 0.8889
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "clean_pass_no_edge": {
+        "boards": 46,
+        "rate": 0.8519
+       },
+       "routing_clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 46,
+        "rate": 0.8519
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 54,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "clean_pass_no_edge": {
+        "boards": 42,
+        "rate": 0.7778
+       },
+       "routing_clean_pass": {
+        "boards": 42,
+        "rate": 0.7778
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 53,
+        "rate": 0.9815
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 42,
+        "rate": 0.7778
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 54,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "clean_pass_no_edge": {
+        "boards": 42,
+        "rate": 0.7778
+       },
+       "routing_clean_pass": {
+        "boards": 42,
+        "rate": 0.7778
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 53,
+        "rate": 0.9815
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 42,
+        "rate": 0.7778
+       }
+      }
+     },
+     "on_passable_boards_no_edge": {
+      "boards": 77,
+      "attempt_1": {
+       "complete": {
+        "boards": 68,
+        "rate": 0.8831
+       },
+       "clean_pass": {
+        "boards": 41,
+        "rate": 0.5325
+       },
+       "clean_pass_no_edge": {
+        "boards": 65,
+        "rate": 0.8442
+       },
+       "routing_clean_pass": {
+        "boards": 54,
+        "rate": 0.7013
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 65,
+        "rate": 0.8442
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 71,
+        "rate": 0.9221
+       },
+       "clean_pass": {
+        "boards": 45,
+        "rate": 0.5844
+       },
+       "clean_pass_no_edge": {
+        "boards": 69,
+        "rate": 0.8961
+       },
+       "routing_clean_pass": {
+        "boards": 58,
+        "rate": 0.7532
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 69,
+        "rate": 0.8961
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 65,
+        "rate": 0.8442
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.4286
+       },
+       "clean_pass_no_edge": {
+        "boards": 62,
+        "rate": 0.8052
+       },
+       "routing_clean_pass": {
+        "boards": 44,
+        "rate": 0.5714
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 62,
+        "rate": 0.8052
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 77,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.4286
+       },
+       "clean_pass_no_edge": {
+        "boards": 62,
+        "rate": 0.8052
+       },
+       "routing_clean_pass": {
+        "boards": 55,
+        "rate": 0.7143
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 76,
+        "rate": 0.987
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 43,
+        "rate": 0.5584
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 62,
+        "rate": 0.8052
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 77,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.4286
+       },
+       "clean_pass_no_edge": {
+        "boards": 62,
+        "rate": 0.8052
+       },
+       "routing_clean_pass": {
+        "boards": 55,
+        "rate": 0.7143
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 76,
+        "rate": 0.987
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 43,
+        "rate": 0.5584
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 62,
+        "rate": 0.8052
+       }
+      }
+     },
+     "on_passable_boards_as_old_file": {
+      "boards": 54,
+      "attempt_1": {
+       "complete": {
+        "boards": 50,
+        "rate": 0.9259
+       },
+       "clean_pass": {
+        "boards": 41,
+        "rate": 0.7593
+       },
+       "clean_pass_no_edge": {
+        "boards": 48,
+        "rate": 0.8889
+       },
+       "routing_clean_pass": {
+        "boards": 41,
+        "rate": 0.7593
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 48,
+        "rate": 0.8889
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 52,
+        "rate": 0.963
+       },
+       "clean_pass": {
+        "boards": 45,
+        "rate": 0.8333
+       },
+       "clean_pass_no_edge": {
+        "boards": 51,
+        "rate": 0.9444
+       },
+       "routing_clean_pass": {
+        "boards": 45,
+        "rate": 0.8333
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 51,
+        "rate": 0.9444
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 48,
+        "rate": 0.8889
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "clean_pass_no_edge": {
+        "boards": 46,
+        "rate": 0.8519
+       },
+       "routing_clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 46,
+        "rate": 0.8519
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 54,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "clean_pass_no_edge": {
+        "boards": 42,
+        "rate": 0.7778
+       },
+       "routing_clean_pass": {
+        "boards": 42,
+        "rate": 0.7778
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 53,
+        "rate": 0.9815
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 42,
+        "rate": 0.7778
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 54,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "clean_pass_no_edge": {
+        "boards": 42,
+        "rate": 0.7778
+       },
+       "routing_clean_pass": {
+        "boards": 42,
+        "rate": 0.7778
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 53,
+        "rate": 0.9815
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 33,
+        "rate": 0.6111
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 42,
+        "rate": 0.7778
+       }
+      }
+     }
+    },
+    "medium": {
+     "boards": 7,
+     "passable_boards": 4,
+     "passable_boards_no_edge": 5,
+     "passable_boards_as_old_file": 4,
+     "unrouted_boards_checked": 7,
+     "on_all_boards": {
+      "boards": 7,
+      "attempt_1": {
+       "complete": {
+        "boards": 6,
+        "rate": 0.8571
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.7143
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 6,
+        "rate": 0.8571
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.7143
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5714
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 7,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_clean_pass": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 7,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.7143
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 7,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_clean_pass": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 7,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.7143
+       }
+      }
+     },
+     "on_passable_boards": {
+      "boards": 4,
+      "attempt_1": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       }
+      }
+     },
+     "on_passable_boards_no_edge": {
+      "boards": 5,
+      "attempt_1": {
+       "complete": {
+        "boards": 4,
+        "rate": 0.8
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.6
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 4,
+        "rate": 0.8
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.6
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.4
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 5,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.8
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.6
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 5,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.8
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.6
+       }
+      }
+     },
+     "on_passable_boards_as_old_file": {
+      "boards": 4,
+      "attempt_1": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       }
+      }
+     }
+    },
+    "hard": {
+     "boards": 5,
+     "passable_boards": 4,
+     "passable_boards_no_edge": 4,
+     "passable_boards_as_old_file": 4,
+     "unrouted_boards_checked": 5,
+     "on_all_boards": {
+      "boards": 5,
+      "attempt_1": {
+       "complete": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.6
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 5,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.6
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.8
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.8
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 1,
+        "rate": 0.2
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.2
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 1,
+        "rate": 0.2
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 5,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.4
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 5,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.4
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.4
+       }
+      }
+     },
+     "on_passable_boards": {
+      "boards": 4,
+      "attempt_1": {
+       "complete": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.25
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.25
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       }
+      }
+     },
+     "on_passable_boards_no_edge": {
+      "boards": 4,
+      "attempt_1": {
+       "complete": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.25
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.25
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       }
+      }
+     },
+     "on_passable_boards_as_old_file": {
+      "boards": 4,
+      "attempt_1": {
+       "complete": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.75
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.75
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.25
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.25
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 1.0
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.5
+       }
+      }
+     }
+    }
+   }
+  },
+  "all": {
+   "overall": {
+    "boards": 119,
+    "passable_boards": 77,
+    "passable_boards_no_edge": 105,
+    "passable_boards_as_old_file": 74,
+    "unrouted_boards_checked": 119,
+    "on_all_boards": {
+     "boards": 119,
+     "attempt_1": {
+      "complete": {
+       "boards": 99,
+       "rate": 0.8319
+      },
+      "clean_pass": {
+       "boards": 54,
+       "rate": 0.4538
+      },
+      "clean_pass_no_edge": {
+       "boards": 82,
+       "rate": 0.6891
+      },
+      "routing_clean_pass": {
+       "boards": 79,
+       "rate": 0.6639
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 93,
+       "rate": 0.7815
+      }
+     },
+     "best_of_three": {
+      "complete": {
+       "boards": 108,
+       "rate": 0.9076
+      },
+      "clean_pass": {
+       "boards": 62,
+       "rate": 0.521
+      },
+      "clean_pass_no_edge": {
+       "boards": 90,
+       "rate": 0.7563
+      },
+      "routing_clean_pass": {
+       "boards": 88,
+       "rate": 0.7395
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 103,
+       "rate": 0.8655
+      }
+     },
+     "every_attempt": {
+      "complete": {
+       "boards": 92,
+       "rate": 0.7731
+      },
+      "clean_pass": {
+       "boards": 43,
+       "rate": 0.3613
+      },
+      "clean_pass_no_edge": {
+       "boards": 75,
+       "rate": 0.6303
+      },
+      "routing_clean_pass": {
+       "boards": 65,
+       "rate": 0.5462
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 86,
+       "rate": 0.7227
+      }
+     },
+     "human_reference": {
+      "complete": {
+       "boards": 105,
+       "rate": 0.8824
+      },
+      "clean_pass": {
+       "boards": 38,
+       "rate": 0.3193
+      },
+      "clean_pass_no_edge": {
+       "boards": 70,
+       "rate": 0.5882
+      },
+      "routing_clean_pass": {
+       "boards": 74,
+       "rate": 0.6218
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 103,
+       "rate": 0.8655
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 58,
+       "rate": 0.4874
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 80,
+       "rate": 0.6723
+      }
+     },
+     "human_reference_as_old_file": {
+      "complete": {
+       "boards": 105,
+       "rate": 0.8824
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.3025
+      },
+      "clean_pass_no_edge": {
+       "boards": 68,
+       "rate": 0.5714
+      },
+      "routing_clean_pass": {
+       "boards": 74,
+       "rate": 0.6218
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 103,
+       "rate": 0.8655
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 58,
+       "rate": 0.4874
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 80,
+       "rate": 0.6723
+      }
+     }
+    },
+    "on_passable_boards": {
+     "boards": 77,
+     "attempt_1": {
+      "complete": {
+       "boards": 67,
+       "rate": 0.8701
+      },
+      "clean_pass": {
+       "boards": 54,
+       "rate": 0.7013
+      },
+      "clean_pass_no_edge": {
+       "boards": 63,
+       "rate": 0.8182
+      },
+      "routing_clean_pass": {
+       "boards": 54,
+       "rate": 0.7013
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 63,
+       "rate": 0.8182
+      }
+     },
+     "best_of_three": {
+      "complete": {
+       "boards": 73,
+       "rate": 0.9481
+      },
+      "clean_pass": {
+       "boards": 62,
+       "rate": 0.8052
+      },
+      "clean_pass_no_edge": {
+       "boards": 70,
+       "rate": 0.9091
+      },
+      "routing_clean_pass": {
+       "boards": 62,
+       "rate": 0.8052
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 70,
+       "rate": 0.9091
+      }
+     },
+     "every_attempt": {
+      "complete": {
+       "boards": 61,
+       "rate": 0.7922
+      },
+      "clean_pass": {
+       "boards": 43,
+       "rate": 0.5584
+      },
+      "clean_pass_no_edge": {
+       "boards": 58,
+       "rate": 0.7532
+      },
+      "routing_clean_pass": {
+       "boards": 43,
+       "rate": 0.5584
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 58,
+       "rate": 0.7532
+      }
+     },
+     "human_reference": {
+      "complete": {
+       "boards": 67,
+       "rate": 0.8701
+      },
+      "clean_pass": {
+       "boards": 38,
+       "rate": 0.4935
+      },
+      "clean_pass_no_edge": {
+       "boards": 49,
+       "rate": 0.6364
+      },
+      "routing_clean_pass": {
+       "boards": 50,
+       "rate": 0.6494
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 65,
+       "rate": 0.8442
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 39,
+       "rate": 0.5065
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 50,
+       "rate": 0.6494
+      }
+     },
+     "human_reference_as_old_file": {
+      "complete": {
+       "boards": 67,
+       "rate": 0.8701
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.4675
+      },
+      "clean_pass_no_edge": {
+       "boards": 47,
+       "rate": 0.6104
+      },
+      "routing_clean_pass": {
+       "boards": 50,
+       "rate": 0.6494
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 65,
+       "rate": 0.8442
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 39,
+       "rate": 0.5065
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 50,
+       "rate": 0.6494
+      }
+     }
+    },
+    "on_passable_boards_no_edge": {
+     "boards": 105,
+     "attempt_1": {
+      "complete": {
+       "boards": 88,
+       "rate": 0.8381
+      },
+      "clean_pass": {
+       "boards": 54,
+       "rate": 0.5143
+      },
+      "clean_pass_no_edge": {
+       "boards": 82,
+       "rate": 0.781
+      },
+      "routing_clean_pass": {
+       "boards": 69,
+       "rate": 0.6571
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 82,
+       "rate": 0.781
+      }
+     },
+     "best_of_three": {
+      "complete": {
+       "boards": 95,
+       "rate": 0.9048
+      },
+      "clean_pass": {
+       "boards": 62,
+       "rate": 0.5905
+      },
+      "clean_pass_no_edge": {
+       "boards": 90,
+       "rate": 0.8571
+      },
+      "routing_clean_pass": {
+       "boards": 77,
+       "rate": 0.7333
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 90,
+       "rate": 0.8571
+      }
+     },
+     "every_attempt": {
+      "complete": {
+       "boards": 81,
+       "rate": 0.7714
+      },
+      "clean_pass": {
+       "boards": 43,
+       "rate": 0.4095
+      },
+      "clean_pass_no_edge": {
+       "boards": 75,
+       "rate": 0.7143
+      },
+      "routing_clean_pass": {
+       "boards": 55,
+       "rate": 0.5238
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 75,
+       "rate": 0.7143
+      }
+     },
+     "human_reference": {
+      "complete": {
+       "boards": 93,
+       "rate": 0.8857
+      },
+      "clean_pass": {
+       "boards": 38,
+       "rate": 0.3619
+      },
+      "clean_pass_no_edge": {
+       "boards": 70,
+       "rate": 0.6667
+      },
+      "routing_clean_pass": {
+       "boards": 64,
+       "rate": 0.6095
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 91,
+       "rate": 0.8667
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 50,
+       "rate": 0.4762
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 71,
+       "rate": 0.6762
+      }
+     },
+     "human_reference_as_old_file": {
+      "complete": {
+       "boards": 93,
+       "rate": 0.8857
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.3429
+      },
+      "clean_pass_no_edge": {
+       "boards": 68,
+       "rate": 0.6476
+      },
+      "routing_clean_pass": {
+       "boards": 64,
+       "rate": 0.6095
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 91,
+       "rate": 0.8667
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 50,
+       "rate": 0.4762
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 71,
+       "rate": 0.6762
+      }
+     }
+    },
+    "on_passable_boards_as_old_file": {
+     "boards": 74,
+     "attempt_1": {
+      "complete": {
+       "boards": 64,
+       "rate": 0.8649
+      },
+      "clean_pass": {
+       "boards": 51,
+       "rate": 0.6892
+      },
+      "clean_pass_no_edge": {
+       "boards": 60,
+       "rate": 0.8108
+      },
+      "routing_clean_pass": {
+       "boards": 51,
+       "rate": 0.6892
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 60,
+       "rate": 0.8108
+      }
+     },
+     "best_of_three": {
+      "complete": {
+       "boards": 70,
+       "rate": 0.9459
+      },
+      "clean_pass": {
+       "boards": 59,
+       "rate": 0.7973
+      },
+      "clean_pass_no_edge": {
+       "boards": 67,
+       "rate": 0.9054
+      },
+      "routing_clean_pass": {
+       "boards": 59,
+       "rate": 0.7973
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 67,
+       "rate": 0.9054
+      }
+     },
+     "every_attempt": {
+      "complete": {
+       "boards": 58,
+       "rate": 0.7838
+      },
+      "clean_pass": {
+       "boards": 40,
+       "rate": 0.5405
+      },
+      "clean_pass_no_edge": {
+       "boards": 55,
+       "rate": 0.7432
+      },
+      "routing_clean_pass": {
+       "boards": 40,
+       "rate": 0.5405
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 55,
+       "rate": 0.7432
+      }
+     },
+     "human_reference": {
+      "complete": {
+       "boards": 65,
+       "rate": 0.8784
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.4865
+      },
+      "clean_pass_no_edge": {
+       "boards": 47,
+       "rate": 0.6351
+      },
+      "routing_clean_pass": {
+       "boards": 48,
+       "rate": 0.6486
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 63,
+       "rate": 0.8514
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 37,
+       "rate": 0.5
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 48,
+       "rate": 0.6486
+      }
+     },
+     "human_reference_as_old_file": {
+      "complete": {
+       "boards": 65,
+       "rate": 0.8784
+      },
+      "clean_pass": {
+       "boards": 36,
+       "rate": 0.4865
+      },
+      "clean_pass_no_edge": {
+       "boards": 47,
+       "rate": 0.6351
+      },
+      "routing_clean_pass": {
+       "boards": 48,
+       "rate": 0.6486
+      },
+      "routing_clean_pass_no_edge": {
+       "boards": 63,
+       "rate": 0.8514
+      },
+      "routing_or_zone_clean_pass": {
+       "boards": 37,
+       "rate": 0.5
+      },
+      "routing_or_zone_clean_pass_no_edge": {
+       "boards": 48,
+       "rate": 0.6486
+      }
+     }
+    }
+   },
+   "by_pcbworld_tier": {
+    "easy": {
+     "boards": 99,
+     "passable_boards": 64,
+     "passable_boards_no_edge": 90,
+     "passable_boards_as_old_file": 61,
+     "unrouted_boards_checked": 99,
+     "on_all_boards": {
+      "boards": 99,
+      "attempt_1": {
+       "complete": {
+        "boards": 89,
+        "rate": 0.899
+       },
+       "clean_pass": {
+        "boards": 49,
+        "rate": 0.4949
+       },
+       "clean_pass_no_edge": {
+        "boards": 76,
+        "rate": 0.7677
+       },
+       "routing_clean_pass": {
+        "boards": 71,
+        "rate": 0.7172
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 84,
+        "rate": 0.8485
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 92,
+        "rate": 0.9293
+       },
+       "clean_pass": {
+        "boards": 55,
+        "rate": 0.5556
+       },
+       "clean_pass_no_edge": {
+        "boards": 81,
+        "rate": 0.8182
+       },
+       "routing_clean_pass": {
+        "boards": 77,
+        "rate": 0.7778
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 89,
+        "rate": 0.899
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 86,
+        "rate": 0.8687
+       },
+       "clean_pass": {
+        "boards": 40,
+        "rate": 0.404
+       },
+       "clean_pass_no_edge": {
+        "boards": 72,
+        "rate": 0.7273
+       },
+       "routing_clean_pass": {
+        "boards": 59,
+        "rate": 0.596
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 80,
+        "rate": 0.8081
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 90,
+        "rate": 0.9091
+       },
+       "clean_pass": {
+        "boards": 35,
+        "rate": 0.3535
+       },
+       "clean_pass_no_edge": {
+        "boards": 65,
+        "rate": 0.6566
+       },
+       "routing_clean_pass": {
+        "boards": 66,
+        "rate": 0.6667
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 89,
+        "rate": 0.899
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 54,
+        "rate": 0.5455
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 73,
+        "rate": 0.7374
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 90,
+        "rate": 0.9091
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.3333
+       },
+       "clean_pass_no_edge": {
+        "boards": 63,
+        "rate": 0.6364
+       },
+       "routing_clean_pass": {
+        "boards": 66,
+        "rate": 0.6667
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 89,
+        "rate": 0.899
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 54,
+        "rate": 0.5455
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 73,
+        "rate": 0.7374
+       }
+      }
+     },
+     "on_passable_boards": {
+      "boards": 64,
+      "attempt_1": {
+       "complete": {
+        "boards": 60,
+        "rate": 0.9375
+       },
+       "clean_pass": {
+        "boards": 49,
+        "rate": 0.7656
+       },
+       "clean_pass_no_edge": {
+        "boards": 57,
+        "rate": 0.8906
+       },
+       "routing_clean_pass": {
+        "boards": 49,
+        "rate": 0.7656
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 57,
+        "rate": 0.8906
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 62,
+        "rate": 0.9688
+       },
+       "clean_pass": {
+        "boards": 55,
+        "rate": 0.8594
+       },
+       "clean_pass_no_edge": {
+        "boards": 61,
+        "rate": 0.9531
+       },
+       "routing_clean_pass": {
+        "boards": 55,
+        "rate": 0.8594
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 61,
+        "rate": 0.9531
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 58,
+        "rate": 0.9062
+       },
+       "clean_pass": {
+        "boards": 40,
+        "rate": 0.625
+       },
+       "clean_pass_no_edge": {
+        "boards": 55,
+        "rate": 0.8594
+       },
+       "routing_clean_pass": {
+        "boards": 40,
+        "rate": 0.625
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 55,
+        "rate": 0.8594
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 58,
+        "rate": 0.9062
+       },
+       "clean_pass": {
+        "boards": 35,
+        "rate": 0.5469
+       },
+       "clean_pass_no_edge": {
+        "boards": 44,
+        "rate": 0.6875
+       },
+       "routing_clean_pass": {
+        "boards": 45,
+        "rate": 0.7031
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 57,
+        "rate": 0.8906
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 36,
+        "rate": 0.5625
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 45,
+        "rate": 0.7031
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 58,
+        "rate": 0.9062
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.5156
+       },
+       "clean_pass_no_edge": {
+        "boards": 42,
+        "rate": 0.6562
+       },
+       "routing_clean_pass": {
+        "boards": 45,
+        "rate": 0.7031
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 57,
+        "rate": 0.8906
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 36,
+        "rate": 0.5625
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 45,
+        "rate": 0.7031
+       }
+      }
+     },
+     "on_passable_boards_no_edge": {
+      "boards": 90,
+      "attempt_1": {
+       "complete": {
+        "boards": 81,
+        "rate": 0.9
+       },
+       "clean_pass": {
+        "boards": 49,
+        "rate": 0.5444
+       },
+       "clean_pass_no_edge": {
+        "boards": 76,
+        "rate": 0.8444
+       },
+       "routing_clean_pass": {
+        "boards": 64,
+        "rate": 0.7111
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 76,
+        "rate": 0.8444
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 84,
+        "rate": 0.9333
+       },
+       "clean_pass": {
+        "boards": 55,
+        "rate": 0.6111
+       },
+       "clean_pass_no_edge": {
+        "boards": 81,
+        "rate": 0.9
+       },
+       "routing_clean_pass": {
+        "boards": 70,
+        "rate": 0.7778
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 81,
+        "rate": 0.9
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 78,
+        "rate": 0.8667
+       },
+       "clean_pass": {
+        "boards": 40,
+        "rate": 0.4444
+       },
+       "clean_pass_no_edge": {
+        "boards": 72,
+        "rate": 0.8
+       },
+       "routing_clean_pass": {
+        "boards": 52,
+        "rate": 0.5778
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 72,
+        "rate": 0.8
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 82,
+        "rate": 0.9111
+       },
+       "clean_pass": {
+        "boards": 35,
+        "rate": 0.3889
+       },
+       "clean_pass_no_edge": {
+        "boards": 65,
+        "rate": 0.7222
+       },
+       "routing_clean_pass": {
+        "boards": 59,
+        "rate": 0.6556
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 81,
+        "rate": 0.9
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 47,
+        "rate": 0.5222
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 66,
+        "rate": 0.7333
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 82,
+        "rate": 0.9111
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.3667
+       },
+       "clean_pass_no_edge": {
+        "boards": 63,
+        "rate": 0.7
+       },
+       "routing_clean_pass": {
+        "boards": 59,
+        "rate": 0.6556
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 81,
+        "rate": 0.9
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 47,
+        "rate": 0.5222
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 66,
+        "rate": 0.7333
+       }
+      }
+     },
+     "on_passable_boards_as_old_file": {
+      "boards": 61,
+      "attempt_1": {
+       "complete": {
+        "boards": 57,
+        "rate": 0.9344
+       },
+       "clean_pass": {
+        "boards": 46,
+        "rate": 0.7541
+       },
+       "clean_pass_no_edge": {
+        "boards": 54,
+        "rate": 0.8852
+       },
+       "routing_clean_pass": {
+        "boards": 46,
+        "rate": 0.7541
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 54,
+        "rate": 0.8852
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 59,
+        "rate": 0.9672
+       },
+       "clean_pass": {
+        "boards": 52,
+        "rate": 0.8525
+       },
+       "clean_pass_no_edge": {
+        "boards": 58,
+        "rate": 0.9508
+       },
+       "routing_clean_pass": {
+        "boards": 52,
+        "rate": 0.8525
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 58,
+        "rate": 0.9508
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 55,
+        "rate": 0.9016
+       },
+       "clean_pass": {
+        "boards": 37,
+        "rate": 0.6066
+       },
+       "clean_pass_no_edge": {
+        "boards": 52,
+        "rate": 0.8525
+       },
+       "routing_clean_pass": {
+        "boards": 37,
+        "rate": 0.6066
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 52,
+        "rate": 0.8525
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 56,
+        "rate": 0.918
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.541
+       },
+       "clean_pass_no_edge": {
+        "boards": 42,
+        "rate": 0.6885
+       },
+       "routing_clean_pass": {
+        "boards": 43,
+        "rate": 0.7049
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 55,
+        "rate": 0.9016
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 34,
+        "rate": 0.5574
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 43,
+        "rate": 0.7049
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 56,
+        "rate": 0.918
+       },
+       "clean_pass": {
+        "boards": 33,
+        "rate": 0.541
+       },
+       "clean_pass_no_edge": {
+        "boards": 42,
+        "rate": 0.6885
+       },
+       "routing_clean_pass": {
+        "boards": 43,
+        "rate": 0.7049
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 55,
+        "rate": 0.9016
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 34,
+        "rate": 0.5574
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 43,
+        "rate": 0.7049
+       }
+      }
+     }
+    },
+    "medium": {
+     "boards": 10,
+     "passable_boards": 6,
+     "passable_boards_no_edge": 7,
+     "passable_boards_as_old_file": 6,
+     "unrouted_boards_checked": 10,
+     "on_all_boards": {
+      "boards": 10,
+      "attempt_1": {
+       "complete": {
+        "boards": 7,
+        "rate": 0.7
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.4
+       },
+       "routing_clean_pass": {
+        "boards": 5,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 6,
+        "rate": 0.6
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 9,
+        "rate": 0.9
+       },
+       "clean_pass": {
+        "boards": 4,
+        "rate": 0.4
+       },
+       "clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 7,
+        "rate": 0.7
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 8,
+        "rate": 0.8
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.5
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "routing_clean_pass": {
+        "boards": 5,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.5
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 7,
+        "rate": 0.7
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "routing_clean_pass": {
+        "boards": 5,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 7,
+        "rate": 0.7
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 4,
+        "rate": 0.4
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.5
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 7,
+        "rate": 0.7
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "routing_clean_pass": {
+        "boards": 5,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 7,
+        "rate": 0.7
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 4,
+        "rate": 0.4
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.5
+       }
+      }
+     },
+     "on_passable_boards": {
+      "boards": 6,
+      "attempt_1": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.8333
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.6667
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 6,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.8333
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.8333
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       }
+      }
+     },
+     "on_passable_boards_no_edge": {
+      "boards": 7,
+      "attempt_1": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5714
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 6,
+        "rate": 0.8571
+       },
+       "clean_pass": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.7143
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.4286
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.4286
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.4286
+       }
+      }
+     },
+     "on_passable_boards_as_old_file": {
+      "boards": 6,
+      "attempt_1": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.8333
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.6667
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 6,
+        "rate": 1.0
+       },
+       "clean_pass": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.8333
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.8333
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.6667
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 3,
+        "rate": 0.5
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.5
+       }
+      }
+     }
+    },
+    "hard": {
+     "boards": 10,
+     "passable_boards": 7,
+     "passable_boards_no_edge": 8,
+     "passable_boards_as_old_file": 7,
+     "unrouted_boards_checked": 10,
+     "on_all_boards": {
+      "boards": 10,
+      "attempt_1": {
+       "complete": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.2
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 3,
+        "rate": 0.3
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 7,
+        "rate": 0.7
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.4
+       },
+       "routing_clean_pass": {
+        "boards": 4,
+        "rate": 0.4
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 6,
+        "rate": 0.6
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 1,
+        "rate": 0.1
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.1
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 1,
+        "rate": 0.1
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 8,
+        "rate": 0.8
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 7,
+        "rate": 0.7
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 8,
+        "rate": 0.8
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.3
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 7,
+        "rate": 0.7
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2
+       }
+      }
+     },
+     "on_passable_boards": {
+      "boards": 7,
+      "attempt_1": {
+       "complete": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5714
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.1429
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.1429
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       }
+      }
+     },
+     "on_passable_boards_no_edge": {
+      "boards": 8,
+      "attempt_1": {
+       "complete": {
+        "boards": 2,
+        "rate": 0.25
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.25
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.25
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.25
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.25
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.625
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.375
+       },
+       "clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.375
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 6,
+        "rate": 0.75
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.25
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.125
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.625
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.25
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 6,
+        "rate": 0.75
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.25
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.125
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 5,
+        "rate": 0.625
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.25
+       }
+      }
+     },
+     "on_passable_boards_as_old_file": {
+      "boards": 7,
+      "attempt_1": {
+       "complete": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "clean_pass": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "routing_clean_pass": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       }
+      },
+      "best_of_three": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_clean_pass": {
+        "boards": 3,
+        "rate": 0.4286
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5714
+       }
+      },
+      "every_attempt": {
+       "complete": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 0,
+        "rate": 0.0
+       }
+      },
+      "human_reference": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.1429
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       }
+      },
+      "human_reference_as_old_file": {
+       "complete": {
+        "boards": 5,
+        "rate": 0.7143
+       },
+       "clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       },
+       "routing_clean_pass": {
+        "boards": 1,
+        "rate": 0.1429
+       },
+       "routing_clean_pass_no_edge": {
+        "boards": 4,
+        "rate": 0.5714
+       },
+       "routing_or_zone_clean_pass": {
+        "boards": 0,
+        "rate": 0.0
+       },
+       "routing_or_zone_clean_pass_no_edge": {
+        "boards": 2,
+        "rate": 0.2857
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "outside_the_clean_set": {
+  "boards": 22,
+  "attempt_1": {
+   "complete": {
+    "boards": 15,
+    "rate": 0.6818
+   },
+   "clean_pass": {
+    "boards": 9,
+    "rate": 0.4091
+   },
+   "clean_pass_no_edge": {
+    "boards": 12,
+    "rate": 0.5455
+   },
+   "routing_clean_pass": {
+    "boards": 11,
+    "rate": 0.5
+   },
+   "routing_clean_pass_no_edge": {
+    "boards": 13,
+    "rate": 0.5909
+   }
+  },
+  "best_of_three": {
+   "complete": {
+    "boards": 19,
+    "rate": 0.8636
+   },
+   "clean_pass": {
+    "boards": 12,
+    "rate": 0.5455
+   },
+   "clean_pass_no_edge": {
+    "boards": 15,
+    "rate": 0.6818
+   },
+   "routing_clean_pass": {
+    "boards": 15,
+    "rate": 0.6818
+   },
+   "routing_clean_pass_no_edge": {
+    "boards": 18,
+    "rate": 0.8182
+   }
+  },
+  "every_attempt": {
+   "complete": {
+    "boards": 15,
+    "rate": 0.6818
+   },
+   "clean_pass": {
+    "boards": 8,
+    "rate": 0.3636
+   },
+   "clean_pass_no_edge": {
+    "boards": 11,
+    "rate": 0.5
+   },
+   "routing_clean_pass": {
+    "boards": 9,
+    "rate": 0.4091
+   },
+   "routing_clean_pass_no_edge": {
+    "boards": 12,
+    "rate": 0.5455
+   }
+  },
+  "human_reference": {
+   "complete": {
+    "boards": 8,
+    "rate": 0.3636
+   },
+   "clean_pass": {
+    "boards": 2,
+    "rate": 0.0909
+   },
+   "clean_pass_no_edge": {
+    "boards": 3,
+    "rate": 0.1364
+   },
+   "routing_clean_pass": {
+    "boards": 5,
+    "rate": 0.2273
+   },
+   "routing_clean_pass_no_edge": {
+    "boards": 7,
+    "rate": 0.3182
+   },
+   "routing_or_zone_clean_pass": {
+    "boards": 4,
+    "rate": 0.1818
+   },
+   "routing_or_zone_clean_pass_no_edge": {
+    "boards": 4,
+    "rate": 0.1818
+   }
+  },
+  "human_reference_as_old_file": {
+   "complete": {
+    "boards": 8,
+    "rate": 0.3636
+   },
+   "clean_pass": {
+    "boards": 0,
+    "rate": 0.0
+   },
+   "clean_pass_no_edge": {
+    "boards": 1,
+    "rate": 0.0455
+   },
+   "routing_clean_pass": {
+    "boards": 5,
+    "rate": 0.2273
+   },
+   "routing_clean_pass_no_edge": {
+    "boards": 7,
+    "rate": 0.3182
+   },
+   "routing_or_zone_clean_pass": {
+    "boards": 4,
+    "rate": 0.1818
+   },
+   "routing_or_zone_clean_pass_no_edge": {
+    "boards": 4,
+    "rate": 0.1818
+   }
+  }
+ },
+ "attempt_1_violations": {
+  "clean": {
+   "boards_with_attempt_1_scored": 97,
+   "total": {
+    "present_before_routing": 182,
+    "introduced_by_routing": 93,
+    "on_the_unrouted_boards": 182
+   },
+   "by_type": {
+    "copper_edge_clearance": {
+     "present_before_routing": 130,
+     "introduced_by_routing": 77,
+     "on_the_unrouted_boards": 130
+    },
+    "annular_width": {
+     "present_before_routing": 50,
+     "introduced_by_routing": 1,
+     "on_the_unrouted_boards": 50
+    },
+    "clearance": {
+     "present_before_routing": 0,
+     "introduced_by_routing": 9,
+     "on_the_unrouted_boards": 0
+    },
+    "shorting_items": {
+     "present_before_routing": 0,
+     "introduced_by_routing": 5,
+     "on_the_unrouted_boards": 0
+    },
+    "drill_out_of_range": {
+     "present_before_routing": 2,
+     "introduced_by_routing": 0,
+     "on_the_unrouted_boards": 2
+    },
+    "hole_clearance": {
+     "present_before_routing": 0,
+     "introduced_by_routing": 1,
+     "on_the_unrouted_boards": 0
+    }
+   }
+  },
+  "all": {
+   "boards_with_attempt_1_scored": 117,
+   "total": {
+    "present_before_routing": 211,
+    "introduced_by_routing": 117,
+    "on_the_unrouted_boards": 211
+   },
+   "by_type": {
+    "copper_edge_clearance": {
+     "present_before_routing": 151,
+     "introduced_by_routing": 98,
+     "on_the_unrouted_boards": 151
+    },
+    "annular_width": {
+     "present_before_routing": 58,
+     "introduced_by_routing": 1,
+     "on_the_unrouted_boards": 58
+    },
+    "clearance": {
+     "present_before_routing": 0,
+     "introduced_by_routing": 10,
+     "on_the_unrouted_boards": 0
+    },
+    "shorting_items": {
+     "present_before_routing": 0,
+     "introduced_by_routing": 5,
+     "on_the_unrouted_boards": 0
+    },
+    "hole_clearance": {
+     "present_before_routing": 0,
+     "introduced_by_routing": 3,
+     "on_the_unrouted_boards": 0
+    },
+    "drill_out_of_range": {
+     "present_before_routing": 2,
+     "introduced_by_routing": 0,
+     "on_the_unrouted_boards": 2
+    }
+   }
+  }
+ },
+ "unpassable_unrouted_boards": {
+  "clean": {
+   "boards": 35,
+   "boards_by_type": {
+    "copper_edge_clearance": 27,
+    "annular_width": 10,
+    "drill_out_of_range": 1
+   },
+   "boards_with_only_copper_edge_clearance": 24,
+   "boards_with_only_annular_width": 8,
+   "boards_with_more_than_one_type": 3
+  },
+  "all": {
+   "boards": 42,
+   "boards_by_type": {
+    "copper_edge_clearance": 32,
+    "annular_width": 13,
+    "drill_out_of_range": 1
+   },
+   "boards_with_only_copper_edge_clearance": 28,
+   "boards_with_only_annular_width": 10,
+   "boards_with_more_than_one_type": 4
+  }
+ },
+ "consistency": {
+  "clean": {
+   "attempts": {
+    "reports_compared": 290,
+    "identical_violations": 290,
+    "identical_counts_by_type": 290
+   },
+   "human_reference": {
+    "reports_compared": 97,
+    "identical_violations": 96,
+    "identical_counts_by_type": 97
+   },
+   "human_reference_as_old_file": {
+    "reports_compared": 97,
+    "identical_violations": 96,
+    "identical_counts_by_type": 97
+   },
+   "unrouted_file_against_saved_copy": {
+    "boards_compared": 97,
+    "boards_that_differ": 0,
+    "violations_only_in_the_old_file_by_type": {},
+    "passable_as_saved_but_not_as_old_file": 0
+   },
+   "human_file_against_saved_copy": {
+    "boards_compared": 97,
+    "boards_whose_counts_differ": 0,
+    "boards_whose_unconnected_count_differs": 0,
+    "violations_only_in_the_old_file_by_type": {},
+    "violations_only_in_the_saved_copy_by_type": {},
+    "clean_pass_as_saved_but_not_as_old_file": 0,
+    "violations_of_those_boards_as_old_file_by_type": {},
+    "clean_pass_as_old_file_but_not_as_saved": 0
+   },
+   "unrouted_boards_with_a_track_via_or_zone_violation": 0,
+   "attempts_with_a_zone_violation": 0
+  },
+  "all": {
+   "attempts": {
+    "reports_compared": 349,
+    "identical_violations": 349,
+    "identical_counts_by_type": 349
+   },
+   "human_reference": {
+    "reports_compared": 119,
+    "identical_violations": 116,
+    "identical_counts_by_type": 117
+   },
+   "human_reference_as_old_file": {
+    "reports_compared": 119,
+    "identical_violations": 115,
+    "identical_counts_by_type": 116
+   },
+   "unrouted_file_against_saved_copy": {
+    "boards_compared": 119,
+    "boards_that_differ": 3,
+    "violations_only_in_the_old_file_by_type": {
+     "invalid_outline": 12
+    },
+    "passable_as_saved_but_not_as_old_file": 3
+   },
+   "human_file_against_saved_copy": {
+    "boards_compared": 119,
+    "boards_whose_counts_differ": 5,
+    "boards_whose_unconnected_count_differs": 0,
+    "violations_only_in_the_old_file_by_type": {
+     "items_not_allowed": 4,
+     "invalid_outline": 62
+    },
+    "violations_only_in_the_saved_copy_by_type": {
+     "hole_clearance": 7
+    },
+    "clean_pass_as_saved_but_not_as_old_file": 2,
+    "violations_of_those_boards_as_old_file_by_type": {
+     "invalid_outline": 8
+    },
+    "clean_pass_as_old_file_but_not_as_saved": 0
+   },
+   "unrouted_boards_with_a_track_via_or_zone_violation": 0,
+   "attempts_with_a_zone_violation": 0
+  }
+ },
+ "attempt_1_against_human": {
+  "clean": {
+   "all_boards": {
+    "boards": 97,
+    "complete_on_attempt_1": 84,
+    "length_ratio_median": 1.021,
+    "length_ratio_of_sums": 1.051,
+    "vias_routed": 227,
+    "vias_human": 630
+   },
+   "all_boards_complete_on_attempt_1": {
+    "boards": 84,
+    "complete_on_attempt_1": 84,
+    "length_ratio_median": 1.041,
+    "length_ratio_of_sums": 1.046,
+    "vias_routed": 152,
+    "vias_human": 514
+   },
+   "human_has_no_copper_zones": {
+    "boards": 28,
+    "complete_on_attempt_1": 26,
+    "length_ratio_median": 0.975,
+    "length_ratio_of_sums": 0.961,
+    "vias_routed": 29,
+    "vias_human": 39
+   },
+   "human_has_no_copper_zones_complete_on_attempt_1": {
+    "boards": 26,
+    "complete_on_attempt_1": 26,
+    "length_ratio_median": 0.975,
+    "length_ratio_of_sums": 0.966,
+    "vias_routed": 26,
+    "vias_human": 36
+   },
+   "human_has_copper_zones": {
+    "boards": 69,
+    "complete_on_attempt_1": 58,
+    "length_ratio_median": 1.118,
+    "length_ratio_of_sums": 1.069,
+    "vias_routed": 198,
+    "vias_human": 591
+   },
+   "human_has_copper_zones_complete_on_attempt_1": {
+    "boards": 58,
+    "complete_on_attempt_1": 58,
+    "length_ratio_median": 1.187,
+    "length_ratio_of_sums": 1.064,
+    "vias_routed": 126,
+    "vias_human": 478
+   }
+  },
+  "all": {
+   "all_boards": {
+    "boards": 116,
+    "complete_on_attempt_1": 98,
+    "length_ratio_median": 1.031,
+    "length_ratio_of_sums": 0.988,
+    "vias_routed": 298,
+    "vias_human": 875
+   },
+   "all_boards_complete_on_attempt_1": {
+    "boards": 98,
+    "complete_on_attempt_1": 98,
+    "length_ratio_median": 1.039,
+    "length_ratio_of_sums": 0.984,
+    "vias_routed": 174,
+    "vias_human": 558
+   },
+   "human_has_no_copper_zones": {
+    "boards": 34,
+    "complete_on_attempt_1": 32,
+    "length_ratio_median": 0.967,
+    "length_ratio_of_sums": 0.704,
+    "vias_routed": 36,
+    "vias_human": 39
+   },
+   "human_has_no_copper_zones_complete_on_attempt_1": {
+    "boards": 32,
+    "complete_on_attempt_1": 32,
+    "length_ratio_median": 0.967,
+    "length_ratio_of_sums": 0.702,
+    "vias_routed": 33,
+    "vias_human": 36
+   },
+   "human_has_copper_zones": {
+    "boards": 82,
+    "complete_on_attempt_1": 66,
+    "length_ratio_median": 1.169,
+    "length_ratio_of_sums": 1.061,
+    "vias_routed": 262,
+    "vias_human": 836
+   },
+   "human_has_copper_zones_complete_on_attempt_1": {
+    "boards": 66,
+    "complete_on_attempt_1": 66,
+    "length_ratio_median": 1.234,
+    "length_ratio_of_sums": 1.09,
+    "vias_routed": 141,
+    "vias_human": 522
+   }
+  }
+ },
+ "run": {
+  "clean": {
+   "attempts": 291,
+   "scored_attempts": 290,
+   "timed_out_attempts": 1,
+   "boards_with_a_timeout": 1,
+   "boards_timed_out_on_every_attempt": 0,
+   "no_session_attempts": 1,
+   "import_failed_attempts": 0,
+   "nonzero_exit_attempts": 0,
+   "attempts_over_the_pass_limit": 39,
+   "attempts_at_999_passes": 21,
+   "passes_run_max": 999,
+   "freerouting_seconds_per_attempt_median": 4.1,
+   "attempts_measured_longer_than_the_cap_without_being_killed": 5
+  },
+  "all": {
+   "attempts": 357,
+   "scored_attempts": 349,
+   "timed_out_attempts": 8,
+   "boards_with_a_timeout": 4,
+   "boards_timed_out_on_every_attempt": 1,
+   "no_session_attempts": 8,
+   "import_failed_attempts": 0,
+   "nonzero_exit_attempts": 0,
+   "attempts_over_the_pass_limit": 51,
+   "attempts_at_999_passes": 23,
+   "passes_run_max": 999,
+   "freerouting_seconds_per_attempt_median": 4.1,
+   "attempts_measured_longer_than_the_cap_without_being_killed": 7
+  },
+  "runtime_note": "only the median seconds per attempt is reported: the machine slept during the run and the batch measured wall clock time, so totals, means and maxima are not usable. Ignore mean, max and total under freerouting_runtime_s in freerouting_test_summary.json and the column fr_runtime_total_s in freerouting_test.csv; they are kept only as copies of the batch output"
+ },
+ "session_against_final_report": {
+  "clean": {
+   "attempts_compared": 290,
+   "attempts_compared_without_a_kicad_count": 0,
+   "rule": "mismatch when total track length differs by more than 0.01 mm or the via count differs",
+   "mismatched_attempts": 32,
+   "mismatched_by_more_than_1_mm": 27,
+   "mismatched_via_count": 16,
+   "boards_with_a_mismatch": 17,
+   "largest_length_difference_when_matching_mm": 0.0001,
+   "freerouting_complete_but_kicad_open": 12,
+   "of_those_mismatched": 12,
+   "freerouting_open_but_kicad_complete": 4,
+   "matching_attempts_where_the_two_counts_differ": 0,
+   "complete_by_freerouting_count_attempt_1": 87,
+   "complete_by_kicad_attempt_1": 84
+  },
+  "all": {
+   "attempts_compared": 349,
+   "attempts_compared_without_a_kicad_count": 0,
+   "rule": "mismatch when total track length differs by more than 0.01 mm or the via count differs",
+   "mismatched_attempts": 39,
+   "mismatched_by_more_than_1_mm": 31,
+   "mismatched_via_count": 18,
+   "boards_with_a_mismatch": 24,
+   "largest_length_difference_when_matching_mm": 0.0002,
+   "freerouting_complete_but_kicad_open": 14,
+   "of_those_mismatched": 14,
+   "freerouting_open_but_kicad_complete": 4,
+   "matching_attempts_where_the_two_counts_differ": 1,
+   "complete_by_freerouting_count_attempt_1": 104,
+   "complete_by_kicad_attempt_1": 99
+  }
+ },
+ "checks": {
+  "reproduces_batch_summary": true,
+  "attempt_rows_checked": 349,
+  "differences": []
+ },
+ "local_facts": {
+  "dsn_clearance_rule_types": {
+   "default": 119,
+   "smd_smd": 119
+  },
+  "unrouted_board_files": {
+   "format_versions": {
+    "2016": 1,
+    "2017": 94,
+    "3": 3,
+    "4": 21
+   },
+   "files_with_an_edge_clearance_setting": 0,
+   "files_with_an_annular_width_setting": 0,
+   "files_with_a_project_file": 0
+  },
+  "unrouted_violation_constraints": {
+   "copper_edge_clearance: board setup constraints edge clearance 0.5000 mm": {
+    "violations": 151,
+    "boards": 32
+   },
+   "annular_width: board setup constraints min annular width 0.1000 mm": {
+    "violations": 58,
+    "boards": 13
+   },
+   "drill_out_of_range: board setup constraints min hole 0.5080 mm": {
+    "violations": 2,
+    "boards": 1
+   }
+  },
+  "unrouted_min_hole_settings": {
+   "breakout-boards_usb-5v-3v3": {
+    "min_hole_named_by_kicad_mm": [
+     0.508
+    ],
+    "via_min_drill_in_the_board_file_mm": 0.508
+   }
+  }
+ },
+ "pcbworld_reference": {
+  "source": "PCBWorld, arXiv 2607.05915, Freerouting baseline on the D3 test tiers (see docs/related-work.md)",
+  "protocol": "clean pass at five attempts, KiCad 9 engine with patched severities",
+  "clean_pass_rate": {
+   "easy": 0.8,
+   "medium": 0.78
+  },
+  "boards": {
+   "easy": 99,
+   "medium": 10
+  }
+ },
+ "mirror_reference": {
+  "1.9.0": {
+   "boards": 119,
+   "fully_routed": 79,
+   "fully_routed_clean_set": 67,
+   "fully_routed_zero_clearance": 67,
+   "state_counts": {
+    "COMPLETED": 119
+   },
+   "seconds_total": 1840.2,
+   "seconds_max": 166.8,
+   "pilot_rows_incomplete": 40
+  },
+  "2.4.1": {
+   "boards": 119,
+   "fully_routed": 89,
+   "fully_routed_clean_set": 71,
+   "fully_routed_zero_clearance": 63,
+   "state_counts": {
+    "COMPLETED": 118,
+    "TIMED_OUT": 1
+   },
+   "seconds_total": 2681.4,
+   "seconds_max": 309.7,
+   "pilot_rows_incomplete": 30
+  },
+  "2.5.0-RC1": {
+   "boards": 119,
+   "fully_routed": 89,
+   "fully_routed_clean_set": 71,
+   "fully_routed_zero_clearance": 63,
+   "state_counts": {
+    "COMPLETED": 116,
+    "TIMED_OUT": 3
+   },
+   "seconds_total": 4778.5,
+   "seconds_max": 328.2,
+   "pilot_rows_incomplete": 30
+  },
+  "2.5.0-RC8": {
+   "boards": 119,
+   "fully_routed": 94,
+   "fully_routed_clean_set": 76,
+   "fully_routed_zero_clearance": 89,
+   "state_counts": {
+    "COMPLETED": 119
+   },
+   "seconds_total": 1510.2,
+   "seconds_max": 147.8,
+   "pilot_rows_incomplete": 25
+  }
+ }
+}
