@@ -50,7 +50,7 @@ The observed copper rate rises with every bin of p, so the ranking is right, but
 
 Train with context dropout (a random share of the other nets per sample, none to all) and recalibrate p on the validation boards before it becomes a cost.
 
-Not measured: context made of the router's own copper, LightGBM under a changed context, and 256 px.
+Not measured: context made of the router's own copper and LightGBM under a changed context. Everything here is the 128 px model. At 256 px I repeated only the empty context test, which is in [training at 256 px](training-at-256.md).
 
 ## Reproduce
 

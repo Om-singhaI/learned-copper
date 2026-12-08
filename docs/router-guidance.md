@@ -80,6 +80,10 @@ This is a grid abstraction, and that is the main limitation: routes are not writ
 
 The prediction pulls routes toward human copper (overlap 6.2 to 10.7 percent) and costs 18 to 35 percent more vias. Part of that cost is the lambda rule: vias grow with lambda (1,356 to 1,650 on the validation boards without the halo, for 1,769 to 1,774 of 1,782 nets), and the rule picked 8 and 16 on one net margins. I did not rerun a smaller lambda on held out boards, which would be choosing after seeing them. Completion does not change in any way I can separate from chance, and even the oracle added at most 1.3 points in these runs. I cannot claim that the model helps a router.
 
+## Second run with the 256 px models
+
+Everything above is the first run, with the 128 px model. After it I trained the UNet at 256 px and repeated the experiment with cost maps computed at 256 px. Completion stayed a tie and the vias rose further. That run is in [training at 256 px](training-at-256.md), with its numbers in `docs/results/model_grid_256/`.
+
 ## Commands
 
 ```

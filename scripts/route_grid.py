@@ -1455,7 +1455,7 @@ def arms_summary(args):
         for name, table in block["empty_board"].items():
             print_arm_table(f"{halo_key}, each net alone on the empty board, {name} boards", list(table.items()))
     if args.figure:
-        overlap_figure(summary, ROOT / "docs/figures/route_overlap.png")
+        overlap_figure(summary, Path(args.figure_path))
     print(f"\n{'wrote' if files else 'read'} {rel_path(tracked)}, wrote {rel_path(summary_path)}")
     return summary
 
@@ -1573,6 +1573,8 @@ def main():
     ap.add_argument("--results-dir", default=str(RESULTS))
     ap.add_argument("--doc-results-dir", default=str(DOC_RESULTS))
     ap.add_argument("--figure", action="store_true", help="arms-summary: also draw docs/figures/route_overlap.png")
+    ap.add_argument("--figure-path", default=str(ROOT / "docs/figures/route_overlap.png"),
+                    help="arms-summary: where --figure writes the overlap figure")
     ap.add_argument("--lambdas", default=",".join(f"{v:g}" for v in LAMBDAS))
     ap.add_argument("--lam", type=float, default=None, help="lambda for the held out run; default from the sweep")
     ap.add_argument("--via-cost", type=float, default=10.0)
